@@ -41,10 +41,10 @@ PAGES['ent-market'] = () => {
     <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>商品</th><th>类型</th><th>订阅状态</th><th>生效时间</th><th>到期时间</th><th>用量</th><th>剩余额度</th><th class="act">操作</th></tr></thead>
       <tbody>
-        <tr><td class="cell-main">百舸专属 Token · 国信证券</td><td>专属服务</td><td>${statusTag('active')}</td><td>2026-12-01</td><td>2027-12-01</td>
+        <tr><td class="cell-main">专属 Token · 国信证券</td><td>专属服务</td><td>${statusTag('active')}</td><td>2026-12-01</td><td>2027-12-01</td>
           <td><div class="pbar" style="width:160px"><div class="bar ok"><i style="width:46%"></i></div><span>46%</span></div></td>
           <td>1.08 亿 Token</td><td class="act"><button class="link" onclick="go('ent-usage')">用量</button><button class="link" onclick="go('ent-key')">API Key</button></td></tr>
-        <tr><td class="cell-main">百舸向量 Token</td><td>按量</td><td>${statusTag('active')}</td><td>2026-10-20</td><td>长期</td>
+        <tr><td class="cell-main">向量 Token</td><td>按量</td><td>${statusTag('active')}</td><td>2026-10-20</td><td>长期</td>
           <td><div class="pbar" style="width:160px"><div class="bar"><i style="width:24%"></i></div><span>24%</span></div></td>
           <td>7.6 亿 Token</td><td class="act"><button class="link" onclick="go('ent-usage')">用量</button><button class="link" onclick="go('ent-key')">API Key</button></td></tr>
       </tbody></table></div>`,'','np')}`;
@@ -53,7 +53,7 @@ PAGES['ent-market'] = () => {
 function openCompareModal(){
   openModal({title:'商品对比',w:'xl',body:`
     <div class="tbl-wrap"><table class="tbl">
-      <thead><tr><th>对比项</th><th>百舸旗舰推理 Token</th><th>百舸通用 Token</th><th>百舸高性能 Token</th><th>百舸批量 Token</th></tr></thead>
+      <thead><tr><th>对比项</th><th>旗舰推理 Token</th><th>通用 Token</th><th>高性能 Token</th><th>批量 Token</th></tr></thead>
       <tbody>
         <tr><td class="sub">绑定模型</td><td>DeepSeek-V3</td><td>Qwen3-72B / 32B</td><td>Qwen3-72B</td><td>Qwen3-14B</td></tr>
         <tr><td class="sub">商品分类</td><td>高质量</td><td>通用</td><td>高性能</td><td>批量</td></tr>
@@ -243,7 +243,7 @@ PAGES['ent-key'] = () => {
       <tbody>${DB.apiKeys.map(k=>`<tr>
         <td class="cell-main">${k.name}</td>
         <td><span class="mono">${k.key}</span> <span class="copy" onclick="copyText('${k.key}')" title="复制">⧉</span></td>
-        <td>${k.project}</td><td><span class="tag ghost">${k.product.replace('百舸','')}</span></td>
+        <td>${k.project}</td><td><span class="tag ghost">${k.product}</span></td>
         <td class="num">${fmt(k.rpm)}</td><td class="num">${fmt(k.tpm)}</td>
         <td>${k.quota}</td><td class="num">${k.used}</td>
         <td class="mono sub">${k.ip}</td><td class="sub">${k.expire}</td>
@@ -256,8 +256,8 @@ PAGES['ent-key'] = () => {
   <div class="grid2 mt16">
     ${card('快速接入','只需替换 Base URL 与 API Key',`
       <div class="sub mb8">Base URL</div>
-      <div class="flex-c gap8 mb12"><input class="inp f1 mono" readonly value="https://api.baige.ai/v1"><button class="btn" onclick="copyText('https://api.baige.ai/v1')">复制</button></div>
-      <div class="code" style="font-size:12px">${codeSample('Qwen3-72B','sk-baige-8f3a••••a91c','baige-general')}</div>`)}
+      <div class="flex-c gap8 mb12"><input class="inp f1 mono" readonly value="https://api.token-factory.example/v1"><button class="btn" onclick="copyText('https://api.token-factory.example/v1')">复制</button></div>
+      <div class="code" style="font-size:12px">${codeSample('Qwen3-72B','sk-tf-8f3a••••a91c','tf-general')}</div>`)}
     ${card('密钥安全策略','平台强制执行的安全约束',`
       <div class="list-row"><div class="li-ic" style="background:var(--ok2);color:var(--ok)">🔐</div>
         <div class="li-t"><div class="t">仅存储哈希</div><div class="d">完整密钥仅创建时展示一次</div></div>${statusTag('success')}</div>
@@ -295,7 +295,7 @@ function keyDetail(id){
       ${barChart([6200,7100,7800,8200,7600,5900,4820],['周一','周二','周三','周四','周五','周六','周日'],{h:180})}
     </div></div>
     <div class="card"><div class="card-h"><span class="ct">调用示例</span></div><div class="card-b np">
-      <div class="code" style="border-radius:0">${codeSample('DeepSeek-V3',k.key,'baige-exclusive-gx')}</div></div></div>`,
+      <div class="code" style="border-radius:0">${codeSample('DeepSeek-V3',k.key,'tf-exclusive-gx')}</div></div></div>`,
     footer:`<button class="btn" onclick="closeDrawer()">关闭</button><button class="btn danger" onclick="closeDrawer();toggleKey('${k.id}')">${k.status==='on'?'禁用密钥':'启用密钥'}</button>`});
 }
 function openKeyModal(){
@@ -312,14 +312,14 @@ function openKeyModal(){
     </div>
     <div class="alert warn mt16"><span class="ai">⚠️</span><div>创建成功后<b>完整密钥仅展示一次</b>，平台只保存哈希，无法找回。请立即复制并妥善保管。</div></div>`,
     okText:'创建密钥',onOk:()=>{
-      const newKey='sk-baige-'+Math.random().toString(36).slice(2,6)+'****'+Math.random().toString(36).slice(2,6);
+      const newKey='sk-tf-'+Math.random().toString(36).slice(2,6)+'****'+Math.random().toString(36).slice(2,6);
       closeModal();
       openModal({title:'密钥创建成功',w:'sm',body:`
         <div class="alert ok"><span class="ai">✅</span><div>请立即复制并妥善保管，<b>关闭后无法再次查看</b>。</div></div>
         <div class="sub mb8">完整密钥</div>
         <div class="flex-c gap8"><input class="inp f1 mono" readonly id="newKeyVal" value="${newKey}"><button class="btn pri" onclick="copyText('${newKey}')">复制</button></div>`,
         footer:`<button class="btn pri" id="modalOk">我已保存</button>`,onOk:()=>{
-          DB.apiKeys.unshift({id:'k'+(DB.apiKeys.length+1),name:'新建密钥',key:newKey.slice(0,16)+'****'+newKey.slice(-4),project:'智能投研',product:'百舸专属 Token · 国信证券',rpm:600,tpm:2000000,quota:'无限制',used:'0 Token',status:'on',created:'2026-12-12',expire:'2027-12-12',ip:'不限'});
+          DB.apiKeys.unshift({id:'k'+(DB.apiKeys.length+1),name:'新建密钥',key:newKey.slice(0,16)+'****'+newKey.slice(-4),project:'智能投研',product:'专属 Token · 国信证券',rpm:600,tpm:2000000,quota:'无限制',used:'0 Token',status:'on',created:'2026-12-12',expire:'2027-12-12',ip:'不限'});
           closeModal(); render(); toast('API Key 已创建','ok');
         }});
     }});
@@ -328,8 +328,8 @@ function openDocModal(){
   openModal({title:'API 接入文档',w:'xl',body:`
     <div class="sub mb12">优先兼容 OpenAI API 生态，开发者只需更换 Base URL 与 API Key</div>
     <div class="grid2 mb16">
-      <div><div class="sub mb8">Base URL</div><div class="flex-c gap8"><input class="inp f1 mono" readonly value="https://api.baige.ai/v1"><button class="btn" onclick="copyText('https://api.baige.ai/v1')">复制</button></div></div>
-      <div><div class="sub mb8">认证方式</div><input class="inp w-full mono" readonly value="Authorization: Bearer sk-baige-xxx"></div>
+      <div><div class="sub mb8">Base URL</div><div class="flex-c gap8"><input class="inp f1 mono" readonly value="https://api.token-factory.example/v1"><button class="btn" onclick="copyText('https://api.token-factory.example/v1')">复制</button></div></div>
+      <div><div class="sub mb8">认证方式</div><input class="inp w-full mono" readonly value="Authorization: Bearer sk-tf-xxx"></div>
     </div>
     <div class="sub mb8">接口列表</div>
     <div class="tbl-wrap mb16"><table class="tbl"><thead><tr><th>接口</th><th>用途</th><th>支持</th></tr></thead><tbody>
@@ -343,7 +343,7 @@ function openDocModal(){
       <tr><td class="mono">GET /v1/usage</td><td>查询用量</td><td>${statusTag('success')}</td></tr>
     </tbody></table></div>
     <div class="sub mb8">Python SDK 示例</div>
-    <div class="code" style="font-size:12px">${codeSample('Qwen3-72B','sk-baige-8f3a••••a91c','baige-general')}</div>
+    <div class="code" style="font-size:12px">${codeSample('Qwen3-72B','sk-tf-8f3a••••a91c','tf-general')}</div>
     <div class="hr"></div>
     <div class="sub mb8">常见错误码</div>
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>错误码</th><th>含义</th><th>处理建议</th></tr></thead><tbody>
@@ -361,7 +361,7 @@ PAGES['ent-usage'] = () => {
   const dim=sub('eu-dim','model');
   const dims={
     model:[['DeepSeek-V3',58.2,'1.06 亿'],['BGE-M3',24.1,'4,386 万'],['Qwen3-72B',12.4,'2,258 万'],['Qwen3-32B',5.3,'965 万']],
-    product:[['百舸专属 Token · 国信证券',71.4,'1.30 亿'],['百舸向量 Token',24.1,'4,386 万'],['百舸通用 Token',4.5,'820 万']],
+    product:[['专属 Token · 国信证券',71.4,'1.30 亿'],['向量 Token',24.1,'4,386 万'],['通用 Token',4.5,'820 万']],
     project:[['智能投研',62.8,'1.14 亿'],['知识库问答',24.1,'4,386 万'],['智能客服',13.1,'2,386 万']],
     key:[['生产环境主密钥',52.4,'9,548 万'],['知识库检索',24.1,'4,386 万'],['投研 Agent 专用',18.2,'3,315 万'],['测试环境',5.3,'965 万']],
     dept:[['投研部',48.2,'8,778 万'],['技术部',31.4,'5,718 万'],['客服部',20.4,'3,716 万']]
@@ -547,9 +547,9 @@ function billDetail(id){
     </div></div>
     <div class="card mb16"><div class="card-h"><span class="ct">按商品汇总</span></div><div class="card-b np">
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>商品</th><th class="num">Input</th><th class="num">Output</th><th class="num">金额</th></tr></thead><tbody>
-        <tr><td class="cell-main">百舸专属 Token · 国信证券</td><td class="num">8,420 万</td><td class="num">2,180 万</td><td class="num">¥86,120.00</td></tr>
-        <tr><td class="cell-main">百舸向量 Token</td><td class="num">4,000 万</td><td class="num">-</td><td class="num">¥4,000.00</td></tr>
-        <tr><td class="cell-main">百舸通用 Token</td><td class="num">-</td><td class="num">-</td><td class="num">¥2,060.00</td></tr>
+        <tr><td class="cell-main">专属 Token · 国信证券</td><td class="num">8,420 万</td><td class="num">2,180 万</td><td class="num">¥86,120.00</td></tr>
+        <tr><td class="cell-main">向量 Token</td><td class="num">4,000 万</td><td class="num">-</td><td class="num">¥4,000.00</td></tr>
+        <tr><td class="cell-main">通用 Token</td><td class="num">-</td><td class="num">-</td><td class="num">¥2,060.00</td></tr>
         <tr style="background:#fafbfc"><td class="cell-main">合计</td><td class="num">1.24 亿</td><td class="num">2,180 万</td><td class="num"><b>${b.amount}</b></td></tr>
       </tbody></table></div></div></div>
     <div class="card"><div class="card-h"><span class="ct">账单信息</span><span class="ca">${statusTag(b.status)}</span></div><div class="card-b">

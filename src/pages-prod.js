@@ -50,7 +50,7 @@ PAGES['prod-realtime'] = () => {
         <td class="mono">${r.id}</td><td class="mono sub">${r.time}</td>
         <td><div class="cell-main">${r.tenant}</div><div class="cell-sub">${r.project}</div></td>
         <td class="mono sub">${r.key}</td>
-        <td><span class="tag ghost">${r.product.replace('百舸','')}</span></td>
+        <td><span class="tag ghost">${r.product}</span></td>
         <td>${r.model}</td><td class="mono sub">${r.ep}</td>
         <td class="num">${fmt(r.in)}</td><td class="num">${fmt(r.out)}</td><td class="num">${r.cached?fmt(r.cached):'-'}</td>
         <td class="num">${r.ttft==='-'?'-':r.ttft+'s'}</td>
@@ -133,9 +133,9 @@ function openApiTry(){
   const e=DB.endpoints[1];
   openModal({title:'在线调用 · 模拟企业客户请求',w:'lg',body:`
     <div class="form-grid">
-      ${field('Token 商品','<select class="sel w-full" id="tryProd"><option>百舸通用 Token</option><option>百舸旗舰推理 Token</option><option>百舸高性能 Token</option><option>百舸向量 Token</option></select>',true)}
-      ${field('API Key','<select class="sel w-full mono"><option>sk-baige-8f3a****a91c（国信证券·生产）</option><option>sk-baige-2c7e****7b2e（招商银行·生产）</option></select>',true)}
-      ${field('模型','<input class="inp w-full mono" id="tryModel" value="baige-general">',true,'对应商品允许的模型标识')}
+      ${field('Token 商品','<select class="sel w-full" id="tryProd"><option>通用 Token</option><option>旗舰推理 Token</option><option>高性能 Token</option><option>向量 Token</option></select>',true)}
+      ${field('API Key','<select class="sel w-full mono"><option>sk-tf-8f3a****a91c（国信证券·生产）</option><option>sk-tf-2c7e****7b2e（招商银行·生产）</option></select>',true)}
+      ${field('模型','<input class="inp w-full mono" id="tryModel" value="tf-general">',true,'对应商品允许的模型标识')}
       ${field('请求内容','<textarea class="inp" rows="3" id="tryMsg">请用三点概括企业建设 Token 工厂的核心价值。</textarea>',true)}
       ${field('流式','<div class="radio-row"><label><input type="radio" name="ts" checked>是（SSE）</label><label><input type="radio" name="ts">否</label></div>')}
     </div>
@@ -163,7 +163,7 @@ function runApiTry(){
           <div><div class="k">本次费用</div><div class="v" style="font-size:14px">${yuan(cost)}</div></div>
         </div>
         <div class="alert ok mt12"><span class="ai">✅</span><div>请求已成功计量入账，Request ID <span class="mono">req-${Math.random().toString(16).slice(2,8)}</span> · 幂等键已生成 · 已写入用量流水</div></div>`;
-      DB.requests.unshift({id:'req-'+Math.random().toString(16).slice(2,8),time:now(),tenant:'国信证券',project:'在线调用',key:'sk-****a91c',product:'百舸通用 Token',model:'Qwen3-72B',ep:'ep-qw3-72-hz',in:inT,out:outT,cached:0,latency:0.82,ttft:0.28,status:'success'});
+      DB.requests.unshift({id:'req-'+Math.random().toString(16).slice(2,8),time:now(),tenant:'国信证券',project:'在线调用',key:'sk-****a91c',product:'通用 Token',model:'Qwen3-72B',ep:'ep-qw3-72-hz',in:inT,out:outT,cached:0,latency:0.82,ttft:0.28,status:'success'});
       toast('调用成功，Usage 已计量入账','ok');
     }
   },28);
@@ -206,7 +206,7 @@ PAGES['prod-batch'] = () => {
         return `<tr>
           <td class="mono">${b.id}</td>
           <td><div class="cell-main">${b.name}</div><div class="cell-sub">${b.created}</div></td>
-          <td>${b.tenant}</td><td><span class="tag ghost">${b.product.replace('百舸','')}</span></td><td>${b.model}</td>
+          <td>${b.tenant}</td><td><span class="tag ghost">${b.product}</span></td><td>${b.model}</td>
           <td><div class="pbar"><div class="bar ${b.status==='failed'?'err':p>=1?'ok':''}"><i style="width:${p*100}%"></i></div><span>${pct(p)}</span></div></td>
           <td class="num">${fmt(b.total)}</td>
           <td class="num" style="color:${b.failed>10000?'var(--err)':'inherit'}">${fmt(b.failed)}</td>
@@ -284,7 +284,7 @@ function openBatchModal(){
       <div class="step"><span class="sn">3</span>确认提交</div></div>
     <div class="form-grid">
       ${field('任务名称','<input class="inp w-full" placeholder="如 12月舆情分析">',true)}
-      ${field('Token 商品','<select class="sel w-full"><option>百舸批量 Token</option><option>百舸通用 Token</option></select>',true)}
+      ${field('Token 商品','<select class="sel w-full"><option>批量 Token</option><option>通用 Token</option></select>',true)}
       ${field('模型','<select class="sel w-full"><option>Qwen3-14B（批量专用）</option><option>Qwen3-32B</option></select>',true)}
       ${field('输入文件','<div style="border:1.5px dashed var(--line);border-radius:8px;padding:22px;text-align:center;background:#fafbfc;cursor:pointer" onclick="toast(&quot;已选择 demo_batch_120w.jsonl&quot;,&quot;ok&quot;)"><div style="font-size:26px;opacity:.5">📄</div><div style="font-size:13px;color:var(--t2);margin-top:6px">点击选择或拖拽 JSONL 文件</div><div class="sub mt8">单文件最大 5GB · 每行一条 JSON · 必填字段 custom_id / method / body</div></div>',true)}
       ${field('请求模板','<textarea class="inp mono" rows="4">{"custom_id":"req-{{id}}","method":"POST","body":{"model":"qwen3-14b","messages":[{"role":"user","content":"{{text}}"}],"max_tokens":512}}</textarea>',true)}
@@ -297,7 +297,7 @@ function openBatchModal(){
     okText:'提交任务',onOk:()=>{
       closeModal(); toast('正在校验文件…');
       setTimeout(()=>{
-        DB.batches.unshift({id:'bat-20261212-0'+(DB.batches.length+1),name:'新建批量任务',tenant:'国信证券',product:'百舸批量 Token',model:'Qwen3-14B',total:1200000,done:0,failed:0,running:0,priority:'中',status:'queued',created:new Date().toISOString().slice(0,16).replace('T',' '),eta:'等待资源',cost:'-'});
+        DB.batches.unshift({id:'bat-20261212-0'+(DB.batches.length+1),name:'新建批量任务',tenant:'国信证券',product:'批量 Token',model:'Qwen3-14B',total:1200000,done:0,failed:0,running:0,priority:'中',status:'queued',created:new Date().toISOString().slice(0,16).replace('T',' '),eta:'等待资源',cost:'-'});
         go('prod-batch'); toast('任务已进入队列','ok');
       },900);
     }});
@@ -326,9 +326,9 @@ PAGES['prod-route'] = () => {
       <div class="dl"><dt>输入</dt><dd>候选模型 + 实时指标</dd><dt>输出</dt><dd>目标 Endpoint</dd><dt>耗时</dt><dd>P95 6ms</dd></div>
     </div></div>
     <div class="card"><div class="card-h"><span class="ct">③ 算力级调度</span><span class="cd">决定用哪张卡</span></div><div class="card-b">
-      <div class="sub">通过百舸平台进行部署与资源调度，Token 工厂不直接管理 GPU。</div>
+      <div class="sub">通过资源底座进行部署与资源调度，Token 工厂不直接管理 GPU。</div>
       <div class="hr"></div>
-      <div class="dl"><dt>输入</dt><dd>部署需求 + 资源池</dd><dt>输出</dt><dd>百舸部署任务</dd><dt>耗时</dt><dd>分钟级</dd></div>
+      <div class="dl"><dt>输入</dt><dd>部署需求 + 资源池</dd><dt>输出</dt><dd>资源底座部署任务</dd><dt>耗时</dt><dd>分钟级</dd></div>
     </div></div>
   </div>
 
@@ -379,7 +379,7 @@ PAGES['prod-route'] = () => {
       <thead><tr><th>时间</th><th>请求 ID</th><th>商品</th><th>候选模型</th><th>选中 Endpoint</th><th>决策依据</th><th>耗时</th><th>结果</th></tr></thead>
       <tbody>${DB.requests.slice(0,8).map(r=>`<tr>
         <td class="mono sub">${r.time}</td><td class="mono">${r.id}</td>
-        <td><span class="tag ghost">${r.product.replace('百舸','')}</span></td>
+        <td><span class="tag ghost">${r.product}</span></td>
         <td>${r.model}</td><td class="mono">${r.ep}</td>
         <td class="sub">${r.status==='success'?'延迟优先 · 负载 71% · 健康':'负载过高 · 已切换备用'}</td>
         <td class="num">${r.ttft==='-'?'-':r.ttft+'s'}</td>
@@ -617,11 +617,11 @@ function openProductModal(id){
     </div>
     <div id="pt1" class="prod-tab">
       <div class="form-grid">
-        ${field('商品名称','<input class="inp w-full" value="'+(p?p.name:'')+'" placeholder="如 百舸通用 Token">',true)}
-        ${field('商品编码','<input class="inp w-full mono" value="'+(p?p.code:'')+'" placeholder="baige-general">',true,'对外模型标识，客户调用时使用')}
+        ${field('商品名称','<input class="inp w-full" value="'+(p?p.name:'')+'" placeholder="如 通用 Token">',true)}
+        ${field('商品编码','<input class="inp w-full mono" value="'+(p?p.code:'')+'" placeholder="tf-general">',true,'对外模型标识，客户调用时使用')}
         ${field('商品分类','<select class="sel w-full">'+['通用','高性能','高质量','批量','Embedding','专属'].map(c=>`<option ${p&&p.cat===c?'selected':''}>${c}</option>`).join('')+'</select>',true)}
         ${field('交付方式',`<div class="radio-row"><label><input type="radio" name="pt" ${!p||p.type==='在线推理'?'checked':''}>在线推理</label><label><input type="radio" name="pt" ${p&&p.type==='批量推理'?'checked':''}>批量推理</label><label><input type="radio" name="pt" ${p&&p.type==='专属服务'?'checked':''}>专属服务</label></div>`,true)}
-        ${field('供应商','<select class="sel w-full"><option>百舸自营</option><option>合作供应商</option></select>',true,'一期仅自营，架构预留第三方')}
+        ${field('供应商','<select class="sel w-full"><option>平台自营</option><option>合作供应商</option></select>',true,'一期仅自营，架构预留第三方')}
         ${field('商品描述','<textarea class="inp" rows="3">'+(p?p.desc:'')+'</textarea>',true)}
         ${field('能力标签','<input class="inp w-full" value="'+(p?p.specs.join(', '):'')+'" placeholder="通用, 中文, 流式">')}
       </div>
@@ -724,13 +724,13 @@ PAGES['goods-price'] = () => {
     <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>商品</th><th>档位</th><th>月用量区间</th><th class="num">Input 单价</th><th class="num">Output 单价</th><th>折扣</th><th class="act">操作</th></tr></thead>
       <tbody>
-        ${[['百舸通用 Token','T1','0 ~ 1 亿','¥1.20','¥3.60','-','ok'],
-           ['百舸通用 Token','T2','1 亿 ~ 10 亿','¥1.08','¥3.24','9 折','ok'],
-           ['百舸通用 Token','T3','10 亿以上','¥0.96','¥2.88','8 折','ok'],
-           ['百舸批量 Token','T1','0 ~ 5 亿','¥0.40','¥1.20','-','ok'],
-           ['百舸批量 Token','T2','5 亿以上','¥0.34','¥1.02','8.5 折','ok'],
-           ['百舸旗舰推理 Token','T1','0 ~ 5,000 万','¥4.00','¥12.00','-','ok'],
-           ['百舸旗舰推理 Token','T2','5,000 万以上','¥3.60','¥10.80','9 折','ok']
+        ${[['通用 Token','T1','0 ~ 1 亿','¥1.20','¥3.60','-','ok'],
+           ['通用 Token','T2','1 亿 ~ 10 亿','¥1.08','¥3.24','9 折','ok'],
+           ['通用 Token','T3','10 亿以上','¥0.96','¥2.88','8 折','ok'],
+           ['批量 Token','T1','0 ~ 5 亿','¥0.40','¥1.20','-','ok'],
+           ['批量 Token','T2','5 亿以上','¥0.34','¥1.02','8.5 折','ok'],
+           ['旗舰推理 Token','T1','0 ~ 5,000 万','¥4.00','¥12.00','-','ok'],
+           ['旗舰推理 Token','T2','5,000 万以上','¥3.60','¥10.80','9 折','ok']
           ].map(r=>`<tr><td class="cell-main">${r[0]}</td><td><span class="tag brand">${r[1]}</span></td><td>${r[2]}</td>
             <td class="num">${r[3]}</td><td class="num">${r[4]}</td><td>${r[5]}</td><td>${statusTag(r[6])}</td>
             <td class="act"><button class="link" onclick="openPriceModal()">编辑</button></td></tr>`).join('')}
@@ -740,21 +740,21 @@ PAGES['goods-price'] = () => {
     <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>客户</th><th>商品</th><th class="num">合同 Input 价</th><th class="num">标准价</th><th>折扣</th><th>合同编号</th><th>有效期</th><th class="act">操作</th></tr></thead>
       <tbody>
-        <tr><td class="cell-main">国信证券</td><td>百舸专属 Token</td><td class="num">¥3.20</td><td class="num sub">¥4.00</td><td><span class="tag ok">8 折</span></td><td class="mono">HT-2026-GX-001</td><td>2026-12-01 ~ 2027-12-01</td><td class="act"><button class="link" onclick="openPriceModal()">编辑</button></td></tr>
-        <tr><td class="cell-main">招商银行</td><td>百舸通用 Token</td><td class="num">¥1.02</td><td class="num sub">¥1.20</td><td><span class="tag ok">8.5 折</span></td><td class="mono">HT-2026-CMB-012</td><td>2026-10-01 ~ 2027-10-01</td><td class="act"><button class="link" onclick="openPriceModal()">编辑</button></td></tr>
-        <tr><td class="cell-main">国家电网</td><td>百舸通用 Token</td><td class="num">¥1.08</td><td class="num sub">¥1.20</td><td><span class="tag ok">9 折</span></td><td class="mono">HT-2026-SGCC-004</td><td>2026-10-01 ~ 2027-10-01</td><td class="act"><button class="link" onclick="openPriceModal()">编辑</button></td></tr>
+        <tr><td class="cell-main">国信证券</td><td>专属 Token</td><td class="num">¥3.20</td><td class="num sub">¥4.00</td><td><span class="tag ok">8 折</span></td><td class="mono">HT-2026-GX-001</td><td>2026-12-01 ~ 2027-12-01</td><td class="act"><button class="link" onclick="openPriceModal()">编辑</button></td></tr>
+        <tr><td class="cell-main">招商银行</td><td>通用 Token</td><td class="num">¥1.02</td><td class="num sub">¥1.20</td><td><span class="tag ok">8.5 折</span></td><td class="mono">HT-2026-CMB-012</td><td>2026-10-01 ~ 2027-10-01</td><td class="act"><button class="link" onclick="openPriceModal()">编辑</button></td></tr>
+        <tr><td class="cell-main">国家电网</td><td>通用 Token</td><td class="num">¥1.08</td><td class="num sub">¥1.20</td><td><span class="tag ok">9 折</span></td><td class="mono">HT-2026-SGCC-004</td><td>2026-10-01 ~ 2027-10-01</td><td class="act"><button class="link" onclick="openPriceModal()">编辑</button></td></tr>
       </tbody></table></div>`,'','np'):''}
 
   ${tab==='history'? card('价格历史','每次调价产生新版本，历史账单可还原当时价格',`
     <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>版本</th><th>商品</th><th class="num">Input</th><th class="num">Output</th><th>生效时间</th><th>失效时间</th><th>变更人</th><th>审批</th><th>变更原因</th></tr></thead>
       <tbody>
-        <tr><td class="mono">v1.2</td><td>百舸通用 Token</td><td class="num">¥1.20</td><td class="num">¥3.60</td><td>2026-11-01</td><td>长期</td><td>运营-王芳</td><td>${statusTag('success')}</td><td class="sub">季度调价</td></tr>
-        <tr><td class="mono">v1.1</td><td>百舸通用 Token</td><td class="num">¥1.35</td><td class="num">¥4.05</td><td>2026-08-01</td><td>2026-10-31</td><td>运营-王芳</td><td>${statusTag('success')}</td><td class="sub">成本下降让利</td></tr>
-        <tr><td class="mono">v1.0</td><td>百舸通用 Token</td><td class="num">¥1.50</td><td class="num">¥4.50</td><td>2026-05-01</td><td>2026-07-31</td><td>运营-李强</td><td>${statusTag('success')}</td><td class="sub">首次定价</td></tr>
-        <tr><td class="mono">v1.1</td><td>百舸批量 Token</td><td class="num">¥0.40</td><td class="num">¥1.20</td><td>2026-10-01</td><td>长期</td><td>运营-王芳</td><td>${statusTag('success')}</td><td class="sub">闲时资源降价</td></tr>
-        <tr><td class="mono">v1.0</td><td>百舸批量 Token</td><td class="num">¥0.55</td><td class="num">¥1.65</td><td>2026-06-01</td><td>2026-09-30</td><td>运营-李强</td><td>${statusTag('success')}</td><td class="sub">首次定价</td></tr>
-        <tr style="background:#fffbf0"><td class="mono">v1.3</td><td>百舸旗舰推理 Token</td><td class="num">¥4.20</td><td class="num">¥12.60</td><td>2027-01-01</td><td>-</td><td>运营-王芳</td><td>${statusTag('review')}</td><td class="sub">待审批 · GPU 成本上涨</td></tr>
+        <tr><td class="mono">v1.2</td><td>通用 Token</td><td class="num">¥1.20</td><td class="num">¥3.60</td><td>2026-11-01</td><td>长期</td><td>运营-王芳</td><td>${statusTag('success')}</td><td class="sub">季度调价</td></tr>
+        <tr><td class="mono">v1.1</td><td>通用 Token</td><td class="num">¥1.35</td><td class="num">¥4.05</td><td>2026-08-01</td><td>2026-10-31</td><td>运营-王芳</td><td>${statusTag('success')}</td><td class="sub">成本下降让利</td></tr>
+        <tr><td class="mono">v1.0</td><td>通用 Token</td><td class="num">¥1.50</td><td class="num">¥4.50</td><td>2026-05-01</td><td>2026-07-31</td><td>运营-李强</td><td>${statusTag('success')}</td><td class="sub">首次定价</td></tr>
+        <tr><td class="mono">v1.1</td><td>批量 Token</td><td class="num">¥0.40</td><td class="num">¥1.20</td><td>2026-10-01</td><td>长期</td><td>运营-王芳</td><td>${statusTag('success')}</td><td class="sub">闲时资源降价</td></tr>
+        <tr><td class="mono">v1.0</td><td>批量 Token</td><td class="num">¥0.55</td><td class="num">¥1.65</td><td>2026-06-01</td><td>2026-09-30</td><td>运营-李强</td><td>${statusTag('success')}</td><td class="sub">首次定价</td></tr>
+        <tr style="background:#fffbf0"><td class="mono">v1.3</td><td>旗舰推理 Token</td><td class="num">¥4.20</td><td class="num">¥12.60</td><td>2027-01-01</td><td>-</td><td>运营-王芳</td><td>${statusTag('review')}</td><td class="sub">待审批 · GPU 成本上涨</td></tr>
       </tbody></table></div>`,'','np'):''}
 
   ${tab==='margin'? card('毛利分析','单位成本 = GPU 成本 + 电力 + 存储 + 网络 + 运维，按模型/实例/资源池/商品/客户分摊',`
@@ -762,16 +762,16 @@ PAGES['goods-price'] = () => {
       <div>
         <div class="sub mb8">各商品毛利率</div>
         ${hbar([
-          {k:'百舸旗舰推理 Token',v:52.4,label:'52.4%',cls:'ok'},
-          {k:'百舸高性能 Token',v:48.2,label:'48.2%'},
-          {k:'百舸通用 Token',v:46.1,label:'46.1%'},
-          {k:'百舸向量 Token',v:41.0,label:'41.0%'},
-          {k:'百舸批量 Token',v:31.2,label:'31.2%',cls:'warn'},
-          {k:'百舸专属 Token · 国信证券',v:38.6,label:'38.6%'}
+          {k:'旗舰推理 Token',v:52.4,label:'52.4%',cls:'ok'},
+          {k:'高性能 Token',v:48.2,label:'48.2%'},
+          {k:'通用 Token',v:46.1,label:'46.1%'},
+          {k:'向量 Token',v:41.0,label:'41.0%'},
+          {k:'批量 Token',v:31.2,label:'31.2%',cls:'warn'},
+          {k:'专属 Token · 国信证券',v:38.6,label:'38.6%'}
         ])}
       </div>
       <div>
-        <div class="sub mb8">成本构成（百舸通用 Token）</div>
+        <div class="sub mb8">成本构成（通用 Token）</div>
         ${donut([{v:58,c:'#2f6bff'},{v:26,c:'#e8912a'},{v:9,c:'#12a150'},{v:7,c:'#7a5af8'}],{size:150,center:'¥0.86',sub:'单位成本'})}
         <div class="chart-legend"><span><i style="background:#2f6bff"></i>算力折旧 58%</span><span><i style="background:#e8912a"></i>电力 26%</span><span><i style="background:#12a150"></i>网络存储 9%</span><span><i style="background:#7a5af8"></i>运维 7%</span></div>
       </div>

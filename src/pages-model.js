@@ -6,11 +6,11 @@ PAGES['res-cluster'] = () => {
   const total = DB.clusters.reduce((a,c)=>a+c.power,0);
   return `
   <div class="page-head"><div><div class="ph-t">集群与资源池</div>
-    <div class="ph-d">S01 百舸算力资源接入系统 · 统一发现百舸异构计算平台的集群、节点与资源池（适配器模式，不重建算力管理）</div></div>
+    <div class="ph-d">S01 算力资源接入系统 · 统一发现资源底座的集群、节点与资源池（适配器模式，不重建算力管理）</div></div>
     <div class="ph-a"><button class="btn" onclick="syncResources()">🔄 同步资源</button>
       <button class="btn pri" onclick="openConnectModal()">⚙️ 平台连接配置</button></div></div>
 
-  ${alert_('info','<b>集成说明：</b>Token 工厂不重复建设 GPU/NPU 资源管理系统。百舸异构计算平台负责集群调度与容器部署，本系统通过 <b>Resource Adapter</b> 统一封装百舸 API，向上提供资源发现、部署申请、状态同步与成本采集能力。')}
+  ${alert_('info','<b>集成说明：</b>Token 工厂不重复建设 GPU/NPU 资源管理系统。资源底座负责集群调度与容器部署，本系统通过 <b>Resource Adapter</b> 统一封装资源底座 API，向上提供资源发现、部署申请、状态同步与成本采集能力。')}
 
   <div class="kpi-grid mb16">
     ${kpi('接入集群',DB.clusters.length,'个','<span class="up">4 个集群在线</span>',sparkline([3,3,4,4,4,4,4],'#12a150'))}
@@ -26,7 +26,7 @@ PAGES['res-cluster'] = () => {
     <button class="${tab==='adapter'?'on':''}" onclick="setSub('rc-tab','adapter')">适配器状态</button>
   </div>
 
-  ${tab==='cluster'? card('','集群同步自百舸异构计算平台',`
+  ${tab==='cluster'? card('','集群同步自资源底座',`
     <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>集群名称</th><th>地域</th><th>GPU 资源</th><th>NPU 资源</th><th>节点</th><th>资源池</th><th style="width:150px">利用率</th><th>功耗</th><th>状态</th><th class="act">操作</th></tr></thead>
       <tbody>${DB.clusters.map(c=>`<tr>
@@ -51,11 +51,11 @@ PAGES['res-cluster'] = () => {
         <td class="act"><button class="link" onclick="openPoolModal('${p.id}')">配置</button></td>
       </tr>`).join('')}</tbody></table></div>`,'', 'np'):''}
 
-  ${tab==='adapter'? card('百舸平台适配器','Resource Adapter · 统一封装百舸不同版本 API',`
+  ${tab==='adapter'? card('资源底座适配器','Resource Adapter · 统一封装资源底座不同版本 API',`
     <div class="grid2">
       <div>
         <div class="dl">
-          <dt>平台地址</dt><dd class="mono">https://aihc.baidu.com/openapi/v2</dd>
+          <dt>平台地址</dt><dd class="mono">https://openapi.resource-hub.example/v2</dd>
           <dt>认证方式</dt><dd>AK/SK 签名（HMAC-SHA256）</dd>
           <dt>适配版本</dt><dd>v2.4.1（兼容 v2.2 / v2.3）</dd>
           <dt>同步方式</dt><dd>定时同步（5 分钟）+ 部署事件回调</dd>
@@ -85,11 +85,11 @@ PAGES['res-cluster'] = () => {
       </tbody></table></div>`,'','np'):''}`;
 };
 
-function syncResources(){ toast('正在从百舸平台同步资源…'); setTimeout(()=>toast('同步完成：4 集群 / 160 GPU / 48 NPU','ok'),700); }
+function syncResources(){ toast('正在从资源底座同步资源…'); setTimeout(()=>toast('同步完成：4 集群 / 160 GPU / 48 NPU','ok'),700); }
 function openConnectModal(){
   openModal({title:'平台连接配置',w:'lg',body:`
     <div class="form-grid">
-      ${field('平台地址','<input class="inp w-full" value="https://aihc.baidu.com/openapi/v2">',true)}
+      ${field('平台地址','<input class="inp w-full" value="https://openapi.resource-hub.example/v2">',true)}
       ${field('AccessKey','<input class="inp w-full mono" value="AKIA**************8F2A">',true)}
       ${field('SecretKey','<input class="inp w-full mono" type="password" value="••••••••••••••••••••">',true,'仅加密存储，保存后不可查看')}
       ${field('适配版本','<select class="sel w-full"><option>v2.4.1（推荐）</option><option>v2.3</option><option>v2.2</option></select>',true)}
@@ -98,7 +98,7 @@ function openConnectModal(){
       ${field('失败重试','<div class="radio-row"><label><input type="radio" name="rt" checked>重试 3 次（指数退避）</label><label><input type="radio" name="rt">不重试</label></div>')}
     </div>`,okText:'保存并测试连接',onOk:()=>{
       closeModal(); toast('正在测试连通性…');
-      setTimeout(()=>alertBox('连接测试通过','百舸平台连通正常 · 鉴权成功 · API 可用<br><span class="sub">集群 4 个 · 节点 40 台 · 资源池 3 个</span>','ok'),900);
+      setTimeout(()=>alertBox('连接测试通过','资源底座连通正常 · 鉴权成功 · API 可用<br><span class="sub">集群 4 个 · 节点 40 台 · 资源池 3 个</span>','ok'),900);
     }});
 }
 function openPoolModal(id){
@@ -383,10 +383,10 @@ function calcTok(){
 PAGES['model-deploy'] = () => {
   return `
   <div class="page-head"><div><div class="ph-t">模型部署</div>
-    <div class="ph-d">选择模型、推理框架与资源配置，向百舸提交部署申请，自动完成容器创建与服务启动</div></div>
+    <div class="ph-d">选择模型、推理框架与资源配置，向资源底座提交部署申请，自动完成容器创建与服务启动</div></div>
     <div class="ph-a"><button class="btn pri" onclick="openDeployModal()">＋ 新建部署</button></div></div>
 
-  ${alert_('info','部署流程：<b>选择模型 → 配置推理参数 → 申请百舸资源 → 容器启动 → 模型加载 → 健康检查 → 发布 Endpoint</b>。资源不足时进入排队状态。')}
+  ${alert_('info','部署流程：<b>选择模型 → 配置推理参数 → 申请资源底座资源 → 容器启动 → 模型加载 → 健康检查 → 发布 Endpoint</b>。资源不足时进入排队状态。')}
 
   <div class="kpi-grid mb16">
     ${kpi('部署实例',DB.deployments.length,'个','运行中 5 · 部署中 1','')}
@@ -395,7 +395,7 @@ PAGES['model-deploy'] = () => {
     ${kpi('部署成功率','96.2','%','近 30 天','')}
   </div>
 
-  ${card('','部署实例关联百舸节点与资源池',`
+  ${card('','部署实例关联资源底座节点与资源池',`
     <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>部署 ID</th><th>模型 / 版本</th><th>推理框架</th><th>集群 / 节点</th><th>资源规格</th><th>并行策略</th><th>精度</th><th>副本</th><th>Endpoint</th><th>归属</th><th>状态</th><th class="act">操作</th></tr></thead>
       <tbody>${DB.deployments.map(d=>`<tr>
@@ -427,7 +427,7 @@ function openDeployModal(modelId){
       <div class="form-grid">
         ${field('模型','<select class="sel w-full" id="depModel">'+DB.models.filter(x=>x.status!=='draft').map(x=>`<option ${m&&m.id===x.id?'selected':''}>${x.name} · ${x.ver}</option>`).join('')+'</select>',true)}
         ${field('推理框架','<select class="sel w-full"><option>vLLM 0.7.3（推荐）</option><option>SGLang 0.4</option><option>TensorRT-LLM</option><option>TEI 1.4（Embedding）</option></select>',true)}
-        ${field('推理镜像','<input class="inp w-full mono" value="registry.baige.ai/infer/vllm:0.7.3-py310">',true)}
+        ${field('推理镜像','<input class="inp w-full mono" value="registry.resource-hub.example/infer/vllm:0.7.3-py310">',true)}
         ${field('量化精度','<select class="sel w-full"><option>BF16</option><option>FP8</option><option>INT8</option><option>INT4</option></select>',true)}
         ${field('张量并行 TP','<select class="sel w-full"><option>1</option><option>2</option><option>4</option><option selected>8</option></select>',true,'TP × 单卡显存需满足模型权重 + KV Cache')}
         ${field('流水线并行 PP','<select class="sel w-full"><option selected>1</option><option>2</option><option>4</option></select>')}
@@ -438,14 +438,14 @@ function openDeployModal(modelId){
         ${field('副本数','<input class="inp w-full" type="number" value="2" min="1" max="16">',true,'副本数决定该部署的并发承载能力')}
         ${field('自动扩缩容','<div class="chk-row"><label><input type="checkbox" checked>按负载自动扩缩容</label></div>','false','目标利用率 70%，副本范围 1~6')}
         ${field('环境变量','<textarea class="inp mono" rows="3">VLLM_WORKER_MULTIPROC_METHOD=spawn\nCUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7</textarea>')}
-        ${field('归属','<select class="sel w-full"><option>百舸自营</option><option>国信证券（专属）</option></select>',true)}
+        ${field('归属','<select class="sel w-full"><option>平台自营</option><option>国信证券（专属）</option></select>',true)}
       </div>
       <div class="alert warn mt16"><span class="ai">⚠️</span><div><b>资源预估：</b>H20 ×8 × 2 副本 = 16 卡。当前「生产资源池」可用 22 卡，部署后剩余 6 卡。<br>预计启动耗时 8~12 分钟（含模型加载）。</div></div>
     </div>`,okText:'提交部署申请',onOk:()=>{
-      closeModal(); toast('部署申请已提交至百舸平台…');
+      closeModal(); toast('部署申请已提交至资源底座…');
       setTimeout(()=>{
-        DB.deployments.unshift({id:'dep-00'+(DB.deployments.length+1),model:(document.getElementById('depModel')||{}).value?.split(' · ')[0]||'Qwen3-72B',ver:'v3.0',engine:'vLLM 0.7.3',cluster:'杭州·异构集群A',node:'hz-a-node-03',gpu:'H20 ×8',tp:8,pp:1,quant:'BF16',replicas:2,status:'deploying',created:new Date().toISOString().slice(0,16).replace('T',' '),endpoint:'-',owner:'百舸自营'});
-        go('model-deploy'); toast('百舸已分配资源，容器启动中','ok');
+        DB.deployments.unshift({id:'dep-00'+(DB.deployments.length+1),model:(document.getElementById('depModel')||{}).value?.split(' · ')[0]||'Qwen3-72B',ver:'v3.0',engine:'vLLM 0.7.3',cluster:'杭州·异构集群A',node:'hz-a-node-03',gpu:'H20 ×8',tp:8,pp:1,quant:'BF16',replicas:2,status:'deploying',created:new Date().toISOString().slice(0,16).replace('T',' '),endpoint:'-',owner:'平台自营'});
+        go('model-deploy'); toast('资源底座已分配资源，容器启动中','ok');
       },1000);
     }});
 }
@@ -455,7 +455,7 @@ function deployDetail(id){
     <div class="card mb16"><div class="card-h"><span class="ct">部署进度</span><span class="ca">${statusTag(d.status)}</span></div><div class="card-b">
       <div class="tl">
         <div class="tl-i ok"><div class="tt">提交部署申请</div><div class="td">${d.created} · 运营-王芳</div></div>
-        <div class="tl-i ok"><div class="tt">百舸分配资源</div><div class="td">${d.cluster} · ${d.node} · ${d.gpu}</div></div>
+        <div class="tl-i ok"><div class="tt">资源底座分配资源</div><div class="td">${d.cluster} · ${d.node} · ${d.gpu}</div></div>
         <div class="tl-i ok"><div class="tt">容器创建成功</div><div class="td">镜像 ${d.engine} 拉取完成</div></div>
         <div class="tl-i ok"><div class="tt">模型加载完成</div><div class="td">权重加载 ${d.quant}，KV Cache 初始化</div></div>
         <div class="tl-i ${d.status==='running'?'ok':'on'}"><div class="tt">健康检查</div><div class="td">${d.status==='running'?'推理服务可用':'进行中…'}</div></div>
@@ -473,9 +473,9 @@ function deployDetail(id){
         <dt>创建时间</dt><dd>${d.created}</dd>
       </div></div></div>
     <div class="card"><div class="card-h"><span class="ct">启动日志</span><span class="ca"><button class="btn sm" onclick="toast('日志已刷新')">刷新</button></span></div>
-      <div class="card-b np"><div class="code" style="border-radius:0;max-height:260px;overflow-y:auto">${d.status==='deploying'?`[17:40:02] Submitting deploy request to BaiGe AIHC...
+      <div class="card-b np"><div class="code" style="border-radius:0;max-height:260px;overflow-y:auto">${d.status==='deploying'?`[17:40:02] Submitting deploy request to resource hub...
 [17:40:05] Resource allocated: hz-a-node-01, GPU x8 (H20 96GB)
-[17:40:08] Pulling image registry.baige.ai/infer/vllm:0.7.3-py310
+[17:40:08] Pulling image registry.resource-hub.example/infer/vllm:0.7.3-py310
 [17:41:36] Image ready, creating container...
 [17:42:10] Container started, loading model weights...
 [17:43:02] Loading ${d.model} (${d.quant}) ... 12%
@@ -543,7 +543,7 @@ PAGES['model-endpoint'] = () => {
         <td class="num">${e.qps}<span class="sub">/${e.maxQps}</span></td>
         <td class="num">${e.ttft}s</td><td class="num">${e.p95}s</td>
         <td class="num" style="color:${e.errRate>1?'var(--err)':'inherit'}">${e.errRate}%</td>
-        <td>${e.products.map(p=>`<span class="tag ghost" style="margin-right:4px">${p.replace('百舸','')}</span>`).join('')}</td>
+        <td>${e.products.map(p=>`<span class="tag ghost" style="margin-right:4px">${p}</span>`).join('')}</td>
         <td>${statusTag(e.status)}</td>
         <td class="act"><button class="link" onclick="endpointDetail('${e.id}')">详情</button>
           <button class="link" onclick="openServiceTest('${e.id}')">测试</button>
@@ -616,7 +616,7 @@ function openEndpointModal(){
       ${field('部署实例','<select class="sel w-full"><option>dep-006 · Qwen3-VL-72B · 专属集群D</option><option>dep-001 · DeepSeek-V3 · 杭州集群A</option></select>',true,'仅运行中的部署实例可发布')}
       ${field('Endpoint 名称','<input class="inp w-full mono" placeholder="如 qwen3-vl-gx">',true,'将作为对外模型标识 model 参数')}
       ${field('协议','<select class="sel w-full"><option>OpenAI-compatible</option><option>TEI Native</option></select>',true)}
-      ${field('服务地址','<input class="inp w-full mono" value="https://infer-hz.baige.internal/v1/qwen3-vl-gx">',true)}
+      ${field('服务地址','<input class="inp w-full mono" value="https://infer-hz.resource-hub.internal/v1/qwen3-vl-gx">',true)}
       ${field('最大 QPS','<input class="inp w-full" type="number" value="40">',true)}
       ${field('并发上限','<input class="inp w-full" type="number" value="64">')}
       ${field('健康检查','<div class="radio-row"><label><input type="radio" name="hc" checked>启用（10 秒）</label><label><input type="radio" name="hc">关闭</label></div>')}
@@ -644,7 +644,7 @@ function openServiceTest(id){
 }
 function runServiceTest(){
   const out=document.getElementById('testOut'); if(!out) return;
-  const text='Token 工厂是把算力转化为可计量、可调度、可交易的 Token 服务的平台。\n它向下对接百舸异构算力，向上为企业提供标准化推理 API。\n核心能力包括模型管理、智能调度、Token 计量与商业结算。';
+  const text='Token 工厂是把算力转化为可计量、可调度、可交易的 Token 服务的平台。\n它向下对接资源底座的异构算力，向上为企业提供标准化推理 API。\n核心能力包括模型管理、智能调度、Token 计量与商业结算。';
   out.innerHTML='<span class="c"># 流式响应中…</span>\n';
   let i=0;
   const iv=setInterval(()=>{
@@ -725,7 +725,7 @@ PAGES['model-eval'] = () => {
       <tr><td>HumanEval</td><td>代码生成</td><td class="num">164</td><td>Python 代码正确性</td></tr>
       <tr><td>GSM8K</td><td>数学推理</td><td class="num">8,792</td><td>多步数值推理</td></tr>
       <tr><td>LongBench</td><td>长文本理解</td><td class="num">4,750</td><td>长上下文检索与摘要</td></tr>
-      <tr><td>百舸企业场景集</td><td>业务适配</td><td class="num">1,200</td><td>金融/能源/政务行业问答</td></tr>
+      <tr><td>企业场景集</td><td>业务适配</td><td class="num">1,200</td><td>金融/能源/政务行业问答</td></tr>
     </tbody></table></div>`,''):''}
 
   ${tab==='compare'? card('模型对比','对比不同模型或部署配置的质量、时延与成本',`
@@ -806,7 +806,7 @@ function openEvalModal(){
       ${field('输入长度','<select class="sel w-full"><option>512</option><option selected>2K</option><option>4K</option><option>8K</option><option>32K</option></select>',true)}
       ${field('输出长度','<select class="sel w-full"><option>256</option><option selected>1K</option><option>2K</option><option>4K</option></select>',true)}
       ${field('压测时长','<select class="sel w-full"><option>5 分钟</option><option selected>15 分钟</option><option>30 分钟</option></select>')}
-      ${field('质量数据集','<select class="sel w-full"><option>不评测</option><option>C-Eval</option><option>HumanEval</option><option>百舸企业场景集</option></select>')}
+      ${field('质量数据集','<select class="sel w-full"><option>不评测</option><option>C-Eval</option><option>HumanEval</option><option>企业场景集</option></select>')}
     </div>
     <div class="alert info mt16"><span class="ai">ℹ️</span><div>评测将占用该部署实例全部容量，评测期间该实例的在线请求会被限流。建议在低峰期执行。</div></div>`,
     okText:'开始评测',onOk:()=>{closeModal();toast('评测任务已创建，预计 20 分钟完成');}});

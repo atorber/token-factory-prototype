@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / "src"
-OUT_FILE = ROOT / "dist" / "百舸Token工厂-原型V1.0.html"
+OUT_FILE = ROOT / "dist" / "Token工厂-原型V1.0.html"
 
 SCRIPT_TAG = re.compile(r'<script src="(?P<src>[^"]+)"></script>')
 UNRESOLVED_SCRIPT = re.compile(r"<script[^>]*\ssrc=", re.IGNORECASE)

@@ -2,7 +2,7 @@
   "name": "token-factory-prototype-tests",
   "version": "1.0.0",
   "private": true,
-  "description": "百舸 Token 工厂原型的无头浏览器回归测试",
+  "description": "Token 工厂原型的无头浏览器回归测试",
   "engines": {
     "node": ">=18"
   },

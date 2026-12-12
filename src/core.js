@@ -41,13 +41,13 @@ const NAV = [
 
 /* 角色视图：ops=运营后台，ent=企业门户 */
 const ROLES = {
-  ops:{label:'运营视角',user:'王芳',org:'百舸平台运营',avatar:'王'},
+  ops:{label:'运营视角',user:'王芳',org:'平台运营',avatar:'王'},
   ent:{label:'企业视角',user:'张明远',org:'国信证券',avatar:'张'}
 };
 
 /* 闭环流程步骤 */
 const FLOW = [
-  {id:'res-cluster',short:'算力接入',name:'S01 算力资源接入',desc:'发现百舸集群与资源池'},
+  {id:'res-cluster',short:'算力接入',name:'S01 算力资源接入',desc:'发现资源底座集群与资源池'},
   {id:'model-list',short:'模型注册',name:'S02 模型工厂',desc:'注册模型与 Tokenizer'},
   {id:'model-deploy',short:'模型部署',name:'S02 模型部署',desc:'申请算力并启动推理'},
   {id:'model-endpoint',short:'服务发布',name:'S02 Endpoint',desc:'发布推理服务'},
@@ -108,7 +108,7 @@ function renderSide(){
   const isEnt = S.role==='ent';
   el.className = 'side' + (S.sideCollapsed?' collapsed':'');
   el.innerHTML = `
-    <div class="side-logo"><div class="mark">百</div><span class="t">百舸 Token 工厂</span></div>
+    <div class="side-logo"><div class="mark">百</div><span class="t">Token 工厂</span></div>
     <nav class="side-nav">
       ${NAV.map(g=>{
         const items = g.items.filter(i=> !isEnt || i.id.startsWith('ent-') || i.id==='ops-flow');
@@ -262,11 +262,11 @@ function alert_(type,html){ return `<div class="alert ${type}"><span class="ai">
 
 /* 代码示例生成 */
 function codeSample(model,key,ep){
-  return `<span class="c"># 只需替换 Base URL 与 API Key，即可接入百舸 Token 工厂</span>
+  return `<span class="c"># 只需替换 Base URL 与 API Key，即可接入Token 工厂</span>
 <span class="k">from</span> openai <span class="k">import</span> OpenAI
 
 client = OpenAI(
-    base_url=<span class="s">"https://api.baige.ai/v1"</span>,
+    base_url=<span class="s">"https://api.token-factory.example/v1"</span>,
     api_key=<span class="s">"${key}"</span>
 )
 
@@ -292,11 +292,11 @@ function startLive(){
     if(!S.live) return;
     // 追加一条新请求
     const tpls=[
-      {tenant:'国信证券',project:'智能投研',key:'sk-****a91c',product:'百舸旗舰推理 Token',model:'DeepSeek-V3',ep:'ep-ds-v3-hz'},
-      {tenant:'招商银行',project:'智能客服',key:'sk-****7b2e',product:'百舸通用 Token',model:'Qwen3-72B',ep:'ep-qw3-72-hz'},
-      {tenant:'国家电网',project:'设备巡检助手',key:'sk-****c4d1',product:'百舸通用 Token',model:'Qwen3-32B',ep:'ep-qw3-32-bj'},
-      {tenant:'南方航空',project:'行程推荐',key:'sk-****3f08',product:'百舸高性能 Token',model:'Qwen3-72B',ep:'ep-qw3-72-hz'},
-      {tenant:'长城汽车',project:'知识库问答',key:'sk-****9e7a',product:'百舸向量 Token',model:'BGE-M3',ep:'ep-bge-gz'}
+      {tenant:'国信证券',project:'智能投研',key:'sk-****a91c',product:'旗舰推理 Token',model:'DeepSeek-V3',ep:'ep-ds-v3-hz'},
+      {tenant:'招商银行',project:'智能客服',key:'sk-****7b2e',product:'通用 Token',model:'Qwen3-72B',ep:'ep-qw3-72-hz'},
+      {tenant:'国家电网',project:'设备巡检助手',key:'sk-****c4d1',product:'通用 Token',model:'Qwen3-32B',ep:'ep-qw3-32-bj'},
+      {tenant:'南方航空',project:'行程推荐',key:'sk-****3f08',product:'高性能 Token',model:'Qwen3-72B',ep:'ep-qw3-72-hz'},
+      {tenant:'长城汽车',project:'知识库问答',key:'sk-****9e7a',product:'向量 Token',model:'BGE-M3',ep:'ep-bge-gz'}
     ];
     const t=tpls[Math.floor(Math.random()*tpls.length)];
     const inTok=[640,920,1480,1840,2410,3120][Math.floor(Math.random()*6)];

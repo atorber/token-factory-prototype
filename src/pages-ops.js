@@ -6,7 +6,7 @@ PAGES['ops-overview'] = () => {
   const openAlerts=DB.alerts.filter(a=>a.status==='open');
   return `
   <div class="page-head"><div><div class="ph-t">运营总览</div>
-    <div class="ph-d">百舸 Token 工厂经营驾驶舱 · 实时掌握生产、商品、客户与财务四类核心指标</div></div>
+    <div class="ph-d">Token 工厂经营驾驶舱 · 实时掌握生产、商品、客户与财务四类核心指标</div></div>
     <div class="ph-a"><button class="btn" onclick="go('ops-flow')">🧭 闭环流程演示</button>
       <button class="btn" onclick="go('ops-alert')">🔔 告警 ${openAlerts.length}</button>
       <button class="btn pri" onclick="toast('经营日报已生成并推送','ok')">📧 生成日报</button></div></div>
@@ -116,7 +116,7 @@ PAGES['ops-flow'] = () => {
   <div class="grid2 mt16">
     ${card('三层建设层次','建议不要平均投入，按层次分阶段建设',`
       <div class="list-row"><div class="li-ic" style="background:var(--brand2);color:var(--brand)">1</div>
-        <div class="li-t"><div class="t">第一层：生产基础</div><div class="d">百舸算力平台 + 模型工厂 + Token 生产工厂</div></div>
+        <div class="li-t"><div class="t">第一层：生产基础</div><div class="d">资源底座 + 模型工厂 + Token 生产工厂</div></div>
         <span class="tag brand">解决 Token 从哪里来</span></div>
       <div class="list-row"><div class="li-ic" style="background:var(--warn2);color:var(--warn)">2</div>
         <div class="li-t"><div class="t">第二层：商业经营</div><div class="d">Token 商品与供应平台 + 交易结算平台</div></div>
@@ -126,7 +126,7 @@ PAGES['ops-flow'] = () => {
         <span class="tag ok">解决如何被采购使用</span></div>`)}
     ${card('四类业务角色 + 平台运营方','产业链分工',`
       <div class="list-row"><div class="li-ic" style="background:var(--bg)">🖥️</div>
-        <div class="li-t"><div class="t">算力提供方</div><div class="d">GPU/NPU 供给、集群调度、成本核算</div></div><span class="tag ghost">百舸</span></div>
+        <div class="li-t"><div class="t">算力提供方</div><div class="d">GPU/NPU 供给、集群调度、成本核算</div></div><span class="tag ghost">资源底座</span></div>
       <div class="list-row"><div class="li-ic" style="background:var(--bg)">🧠</div>
         <div class="li-t"><div class="t">模型生产方</div><div class="d">模型接入、部署、评测、发布 Endpoint</div></div><span class="tag ghost">模型工厂</span></div>
       <div class="list-row"><div class="li-ic" style="background:var(--bg)">🏷️</div>
@@ -219,7 +219,7 @@ PAGES['ops-tenant'] = () => {
         <td><span class="tag ${levelTag(t.level)}">${t.level}</span></td>
         <td><div>${t.contact}</div><div class="cell-sub">${t.phone}</div></td>
         <td>${t.pool==='-'?'<span class="sub">未分配</span>':t.pool}</td>
-        <td>${t.products.length?t.products.map(p=>`<span class="tag ghost" style="margin-right:4px">${p.replace('百舸','')}</span>`).join(''):'<span class="sub">-</span>'}</td>
+        <td>${t.products.length?t.products.map(p=>`<span class="tag ghost" style="margin-right:4px">${p}</span>`).join(''):'<span class="sub">-</span>'}</td>
         <td class="num">${t.balance}</td><td class="num">${t.used}</td>
         <td class="num">${t.keys}</td><td class="num">${t.users}</td>
         <td>${t.cert==='已认证'?statusTag('success'):statusTag('pending')}</td>
